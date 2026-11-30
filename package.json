@@ -1,0 +1,7 @@
+{
+  "name": "sport-analytics-pro",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
