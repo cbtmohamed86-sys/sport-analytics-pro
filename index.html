@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SPORT ANALYTICS PRO</title>
+<style>
+:root{--bg:#fff;--card:#fff;--soft:#DCEBFF;--blue:#246BFD;--gold:#D6AD55;--txt:#2B3340;--mut:#6B7686;--line:#E4EBF5;--sh:0 4px 18px rgba(36,107,253,.10);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1624;--card:#17203A;--soft:#1C2B52;--txt:#E8EDF7;--mut:#9AA6BC;--line:#26324F;--sh:none}}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+body{min-height:100%;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:12px 16px}
+.logo{font-weight:800;letter-spacing:.5px;font-size:17px;color:var(--blue)}
+.logo b{color:var(--gold)}
+.sp{flex:1}
+.burger{border:0;background:var(--soft);color:var(--blue);width:40px;height:40px;border-radius:12px;font-size:20px;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin-bottom:4px}h2{font-size:17px;margin:22px 0 10px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--sh);margin-bottom:12px}
+.hero{background:linear-gradient(135deg,var(--blue),#4C8DFF);color:#fff;border:0}
+.hero p{opacity:.92;font-size:14px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.bigbtn{border:0;border-radius:20px;padding:20px 12px;font-size:16px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:var(--sh)}
+.bigbtn span{font-size:30px}
+.b1{background:var(--blue);color:#fff}.b2{background:var(--card);color:var(--blue);border:2px solid var(--gold)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:14px;padding:12px 18px;font-weight:600;font-size:15px;cursor:pointer}
+.btn.ghost{background:var(--soft);color:var(--blue)}
+.match{display:flex;align-items:center;gap:10px;cursor:pointer}
+.match .t{flex:1;font-weight:600;font-size:15px}.match small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.time{background:var(--soft);color:var(--blue);border-radius:10px;padding:6px 10px;font-weight:700;font-size:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tag{display:inline-block;background:#FFF4D9;color:#8A6A1C;border-radius:8px;padding:2px 8px;font-size:11px;font-weight:700}
+select,textarea,input[type=file]{width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);font:inherit;margin:6px 0 12px}
+textarea{min-height:90px}
+.soon{border:2px dashed var(--gold);background:transparent;text-align:center;color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:26px 10px}
+.prev{max-width:100%;border-radius:14px;margin-bottom:12px}
+nav.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav.bar a{flex:1;text-align:center;text-decoration:none;color:var(--mut);font-size:11px;padding:6px 2px;border-radius:12px}
+nav.bar a i{display:block;font-style:normal;font-size:20px}
+nav.bar a.on{color:var(--blue);font-weight:700;background:var(--soft)}
+.drawer{position:fixed;inset:0;z-index:40;background:rgba(15,22,36,.45);display:none}
+.drawer.open{display:block}
+.drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(300px,85%);background:var(--card);padding:calc(18px + env(safe-area-inset-top,0px)) 14px 18px}
+.drawer a{display:flex;gap:12px;align-items:center;padding:13px 12px;border-radius:14px;text-decoration:none;color:var(--txt);font-weight:600}
+.drawer a.on{background:var(--soft);color:var(--blue)}
+.note{font-size:12px;color:var(--mut);margin-top:18px;text-align:center}
+.lg{width:30px;height:30px;object-fit:contain;flex:none;display:inline-block}
+.mc{padding:14px}.mrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tm{display:flex;align-items:center;gap:8px;flex:1;min-width:0;font-weight:600;font-size:14px}.tm span{overflow-wrap:anywhere}.tm.r{flex-direction:row-reverse;text-align:right}
+.mid{text-align:center;font-weight:800;font-size:18px;min-width:74px;color:var(--blue)}.mid small{display:block;font-size:11px;font-weight:600;color:var(--mut)}
+.mid.live{color:#E5484D}.mid.live small{color:#E5484D}
+.mfoot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;color:var(--mut)}
+.btn.sm{padding:8px 14px;font-size:13px}
+.fms{display:flex;gap:4px;margin-top:10px}.fm{width:24px;height:24px;border-radius:7px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#fff}
+.fm.V{background:#2FA46B}.fm.N{background:var(--gold)}.fm.D{background:#E5484D}
+.opt{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}.opt:first-of-type{margin-top:8px}
+.opt .ol{flex:1}.opt .op{font-weight:800;color:var(--blue)}.opt.best .ol{font-weight:700}
+.rk{border-radius:8px;padding:2px 8px;font-size:11px;font-weight:700;min-width:58px;text-align:center}
+.rk.lo{background:#DDF4E7;color:#1E7A4C}.rk.mi{background:#FFF4D9;color:#8A6A1C}.rk.hi{background:#FDE3E4;color:#B3262B}
+.ab{font-size:14px;margin-top:4px}
+@media(min-width:900px){
+ body{padding-bottom:0;padding-left:250px}
+ nav.bar{display:none}.burger{display:none}
+ .side{display:block}
+}
+.side{display:none;position:fixed;left:0;top:0;bottom:0;width:250px;background:var(--card);border-right:1px solid var(--line);padding:70px 12px;z-index:25}
+.side a{display:flex;gap:12px;padding:12px;border-radius:14px;text-decoration:none;color:var(--txt);font-weight:600}
+.side a.on{background:var(--soft);color:var(--blue)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">SPORT ANALYTICS <b>PRO</b></div><div class="sp"></div>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+</header>
+<div class="side" id="side"></div>
+<main id="view"></main>
+<nav class="bar" id="bar"></nav>
+<div class="drawer" id="drawer"><aside id="dnav"></aside></div>
+
+<script>
+/* ============ 1. CONFIG & NAVIGATION ============ */
+const ROUTES=[
+ {id:"accueil",label:"Accueil",ico:"🏠"},
+ {id:"championnats",label:"Championnats du jour",short:"Du jour",ico:"🏆"},
+ {id:"analyse",label:"Analyse des matchs",short:"Analyse",ico:"📊"},
+ {id:"combinaisons",label:"Combinaisons",ico:"🧩"},
+ {id:"coupons",label:"Scanner de coupons",short:"Coupons",ico:"📷"},
+ {id:"historique",label:"Historique",ico:"🕘"},
+ {id:"vip",label:"Espace VIP",ico:"👑"}
+];
+const BAR=["accueil","championnats","analyse","coupons"];
+
+/* ============ 2. COUCHE DONNÉES (via le serveur : la clé API reste côté serveur) ============ */
+const API={async get(p){let r;try{r=await fetch("/api/"+p)}catch(e){throw new Error("Serveur introuvable. Lancez le serveur (npm start) ou utilisez l’adresse en ligne de l’application.")}
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||(r.status===404?"Serveur d’analyse non connecté : lancez server.js (voir README).":"Erreur du serveur ("+r.status+")"));return j}};
+const today=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"Africa/Abidjan"});
+const Data={_l:null,
+ async leagues(){return this._l||(this._l=await API.get("leagues"))},
+ matches(){return API.get("matches?date="+today())},
+ analysis(id){return API.get("analysis?fixture="+id)}};
+const Store={
+  get(){try{return JSON.parse(localStorage.getItem("sap_hist")||"[]")}catch(e){return[]}},
+  add(x){const l=this.get();l.unshift({...x,d:new Date().toLocaleString("fr-FR")});try{localStorage.setItem("sap_hist",JSON.stringify(l.slice(0,50)))}catch(e){}},
+  clear(){try{localStorage.removeItem("sap_hist")}catch(e){}}
+};
+
+/* ============ 3. COMPOSANTS ============ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cls=s=>["NS","TBD"].includes(s)?"up":["FT","AET","PEN"].includes(s)?"fin":["1H","HT","2H","ET","BT","P","LIVE","INT"].includes(s)?"live":"oth";
+const fmtT=i=>new Date(i).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Abidjan"});
+const num=(x,d=1)=>x==null?"–":x.toFixed(d).replace(".",",");
+const logo=u=>u?`<img class="lg" src="${esc(u)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:`<span class="lg"></span>`;
+const LBL={up:"À venir",fin:"Terminé",oth:"Reporté / autre"};
+const mcard=m=>{const c=cls(m.st);const sc=c==="up"||c==="oth"?fmtT(m.t):`${m.gh??0} - ${m.ga??0}`;
+ const sm=c==="live"?(m.st==="HT"?"Mi-temps":(m.min||"")+"′ · en direct"):LBL[c];
+ return `<div class="card mc"><div class="mrow"><div class="tm">${logo(m.h.l)}<span>${esc(m.h.n)}</span></div><div class="mid ${c}">${sc}<small>${sm}</small></div><div class="tm r">${logo(m.a.l)}<span>${esc(m.a.n)}</span></div></div>
+ <div class="mfoot"><small>${esc(m.lgName)}</small><button class="btn ghost sm" data-go="${m.id}">Analyser</button></div></div>`};
+const err=e=>`<div class="card empty">⚠️ ${esc(e.message)}</div>`;
+const histItem=h=>`<div class="card"><b>${h.type==="coupon"?"📷 Coupon":"📊 "+esc(h.titre)}</b><div class="sub" style="margin:4px 0 0">${h.d}${h.note?" · "+esc(h.note):""}</div></div>`;
+const soon=(ico,t,d)=>`<div class="card soon"><div style="font-size:34px">${ico}</div><b style="color:var(--txt)">${t}</b><p style="font-size:14px;margin-top:4px">${d}</p><p style="margin-top:8px"><span class="tag">BIENTÔT</span></p></div>`;
+const seq=a=>a.map(r=>`<span class="fm ${r}">${r}</span>`).join("");
+const teamBlock=(t,lab)=>`<div class="card"><div class="mrow" style="justify-content:flex-start">${logo(t.logo)}<b>${esc(t.name)}</b></div><div class="fms">${seq(t.seq)}</div>
+ <p class="sub ab">Sur ${t.all.n} matchs : ${t.all.w}V ${t.all.d}N ${t.all.l}D · ${num(t.all.gf)} but(s) marqué(s) et ${num(t.all.ga)} encaissé(s) par match · ${t.all.cs} sans encaisser · ${t.all.fts} sans marquer.</p>
+ <p class="sub ab">${lab} (${t.venue.n} matchs) : ${num(t.venue.gf)} marqué(s) · ${num(t.venue.ga)} encaissé(s).</p>
+ <p class="sub ab">Corners : ${t.cor.n?`${num(t.cor.f)} obtenus · ${num(t.cor.a)} concédés`:"non disponibles"} · Cartons : ${t.cards.n?`${num(t.cards.f)} reçus · ${num(t.cards.a)} pour l’adversaire`:"non disponibles"}.</p></div>`;
+const rkc=r=>r==="Faible"?"lo":r==="Moyen"?"mi":"hi";
+const pickCard=g=>`<div class="card"><b>${esc(g.title)}</b>${g.unavailable?`<p class="sub ab">${esc(g.unavailable)}</p>`:g.opts.map((o,k)=>`<div class="opt ${k?"":"best"}"><span class="ol">${esc(o.l)}</span><span class="op">${o.p} %</span><span class="rk ${rkc(o.r)}">Risque ${o.r.toLowerCase()}</span></div>`).join("")+`<p class="sub ab">💡 ${esc(g.why)}</p>`}</div>`;
+const renderAnalysis=a=>{const h=a.h2h,i=a.injuries;
+ return `<div class="card"><div class="mrow"><div class="tm">${logo(a.home.logo)}<span>${esc(a.home.name)}</span></div><div class="mid">${fmtT(a.match.t)}<small>${esc(a.match.lgName)}</small></div><div class="tm r">${logo(a.away.logo)}<span>${esc(a.away.name)}</span></div></div></div>
+ <h2>Forme et statistiques</h2>${teamBlock(a.home,"À domicile")}${teamBlock(a.away,"À l’extérieur")}
+ <h2>Confrontations directes</h2><div class="card">${h.n?`<p class="ab">${h.n} derniers duels : ${h.hw} victoire(s) ${esc(a.home.name)}, ${h.d} nul(s), ${h.aw} victoire(s) ${esc(a.away.name)}.</p><p class="sub ab">${num(h.avg)} buts par match · les deux marquent dans ${h.btts} % des duels · plus de 2,5 buts dans ${h.o25} %.</p>`:`<p class="sub" style="margin:0">Aucune confrontation récente trouvée.</p>`}</div>
+ <h2>Absences</h2><div class="card">${!i.available?`<p class="sub" style="margin:0">Informations sur les absences non disponibles pour ce match.</p>`:i.list.length?i.list.map(x=>`<p class="ab"><b>${esc(x.player)}</b> (${esc(x.team)}) · ${esc(x.why)}</p>`).join(""):`<p class="sub" style="margin:0">Aucune absence signalée par l’API pour ce match.</p>`}</div>
+ <h2>Pronostics</h2>${a.picks.map(pickCard).join("")}
+ <p class="note">Ces probabilités sont des estimations statistiques, pas des certitudes. Aucun résultat n’est garanti. Jouez avec modération (18+).</p>`};
+
+/* ============ 4. PAGES ============ */
+const Pages={
+ async accueil(){
+  const h=Store.get().slice(0,3);let ms="";
+  try{const l=(await Data.matches()).filter(m=>cls(m.st)!=="fin").slice(0,3);ms=l.length?l.map(mcard).join(""):`<div class="card empty">Aucun match à venir aujourd’hui.</div>`}catch(e){ms=err(e)}
+  return `<div class="card hero"><h1>Bienvenue 👋</h1><p>Analysez vos matchs et vos coupons en quelques touches.</p></div>
+  <div class="big"><button class="bigbtn b1" data-r="analyse"><span>⚽</span>Analyser un match</button>
+  <button class="bigbtn b2" data-r="coupons"><span>🎫</span>Analyser un coupon</button></div>
+  <h2>Matchs du jour</h2>${ms}
+  <h2>Dernières analyses</h2>${h.length?h.map(histItem).join(""):`<div class="card empty">Aucune analyse pour le moment.<br>Lancez votre première analyse !</div>`}`;
+ },
+ async championnats(){
+  let ms,L;try{[L,ms]=await Promise.all([Data.leagues(),Data.matches()])}catch(e){return `<h1>Championnats du jour</h1>`+err(e)}
+  const lg=window._lg||0,sf=window._st||"all";
+  const list=ms.filter(m=>(!lg||m.lg===lg)&&(sf==="all"||cls(m.st)===sf));
+  const tabs=[["all","Tous"],["live","En direct"],["up","À venir"],["fin","Terminés"]];
+  window._tm=setInterval(()=>{if(ms.some(m=>cls(m.st)==="live"))render(true)},60000);
+  return `<h1>Championnats du jour</h1><p class="sub">Matchs d’aujourd’hui · scores actualisés chaque minute.</p>
+  <div class="chips">${tabs.map(([k,t])=>`<button class="chip ${sf===k?"on":""}" data-st="${k}">${t}</button>`).join("")}</div>
+  <div class="chips"><button class="chip ${lg?"":"on"}" data-lg="0">Tous</button>${L.leagues.map(l=>`<button class="chip ${lg===l.id?"on":""}" data-lg="${l.id}">${esc(l.name)} (${ms.filter(m=>m.lg===l.id).length})</button>`).join("")}</div>
+  ${list.map(mcard).join("")||`<div class="card empty">Aucun match pour ce filtre aujourd’hui.</div>`}`;
+ },
+ async analyse(){
+  let ms;try{ms=await Data.matches()}catch(e){return `<h1>Analyse des matchs</h1>`+err(e)}
+  if(!ms.length)return `<h1>Analyse des matchs</h1><div class="card empty">Aucun match programmé aujourd’hui dans les 12 championnats.</div>`;
+  const sel=ms.some(m=>m.id===window._sel)?window._sel:ms[0].id;
+  return `<h1>Analyse des matchs</h1><p class="sub">Choisissez un match, puis lancez l’analyse.</p>
+  <div class="card"><label for="msel"><b>Match</b></label>
+  <select id="msel">${ms.map(x=>`<option value="${x.id}" ${x.id===sel?"selected":""}>${esc(x.h.n)} – ${esc(x.a.n)} (${esc(x.lgName)})</option>`).join("")}</select>
+  <button class="btn" id="go" style="width:100%">Lancer l’analyse</button></div><div id="res"></div>`;
+ },
+ async combinaisons(){
+  return `<h1>Combinaisons</h1><p class="sub">Construisez des combinaisons à partir de vos analyses.</p>
+  ${soon("🧩","Générateur de combinaisons","Cette fonction arrive dans la prochaine étape du projet.")}`;
+ },
+ async coupons(){
+  return `<h1>Scanner de coupons</h1><p class="sub">Étape 1 : ajoutez une photo ou écrivez les matchs de votre coupon.</p>
+  <div class="card"><label><b>Photo du coupon</b></label><input type="file" id="file" accept="image/*" capture="environment">
+  <img id="prev" class="prev" alt="" hidden>
+  <label for="txt"><b>Ou saisie manuelle</b></label><textarea id="txt" placeholder="Ex : Arsenal – Chelsea&#10;PSG – Marseille"></textarea>
+  <button class="btn" id="scan" style="width:100%">Analyser le coupon</button></div>
+  <div id="res"></div>`;
+ },
+ async historique(){
+  const h=Store.get();
+  return `<h1>Historique</h1><p class="sub">Vos analyses sont gardées sur cet appareil.</p>
+  ${h.length?h.map(histItem).join("")+`<button class="btn ghost" id="clr" style="width:100%">Effacer l’historique</button>`:`<div class="card empty">Votre historique est vide.</div>`}`;
+ },
+ async vip(){
+  return `<div class="card hero" style="background:linear-gradient(135deg,#D6AD55,#E8C77A);color:#3A2C08"><h1>👑 Espace VIP</h1><p>Un espace réservé aux membres premium.</p></div>
+  ${soon("🔒","Contenu VIP verrouillé","Analyses avancées, alertes et suivi personnalisé : bientôt disponibles.")}`;
+ }
+};
+
+/* ============ 5. ROUTEUR ============ */
+async function render(keep){clearInterval(window._tm);
+  const id=(location.hash||"#accueil").slice(1);const r=ROUTES.find(x=>x.id===id)?id:"accueil";
+  $("#view").innerHTML=await Pages[r]();
+  document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===r));
+  $("#drawer").classList.remove("open");if(!keep)scrollTo(0,0);bind(r);
+}
+function go(r){location.hash="#"+r}
+function bind(r){
+  document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>go(b.dataset.r));
+  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{window._sel=+b.dataset.go;window._auto=true;go("analyse")});
+  document.querySelectorAll("[data-lg]").forEach(b=>b.onclick=()=>{window._lg=+b.dataset.lg;render(true)});
+  document.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{window._st=b.dataset.st;render(true)});
+  if(r==="analyse"&&$("#go")){
+    const run=async()=>{const id=$("#msel").value;window._sel=+id;$("#res").innerHTML=`<div class="card empty">⏳ Analyse en cours…<br>Cela peut prendre quelques secondes.</div>`;
+      try{const a=await Data.analysis(id);$("#res").innerHTML=renderAnalysis(a);Store.add({type:"match",titre:`${a.home.name} – ${a.away.name}`,note:a.match.lgName})}catch(e){$("#res").innerHTML=err(e)}};
+    $("#go").onclick=run;if(window._auto){window._auto=false;run()}
+  }
+  if(r==="coupons"){
+    $("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;const p=$("#prev");p.src=URL.createObjectURL(f);p.hidden=false};
+    $("#scan").onclick=()=>{
+      const t=$("#txt").value.trim(),has=$("#file").files.length;
+      if(!t&&!has){$("#res").innerHTML=`<div class="card empty">Ajoutez une photo ou saisissez vos matchs.</div>`;return}
+      Store.add({type:"coupon",note:t?t.split("\n").filter(Boolean).length+" match(s) saisi(s)":"photo ajoutée"});
+      $("#res").innerHTML=`<div class="card"><b>Coupon enregistré ✅</b><p class="sub" style="margin-top:6px">La lecture automatique et l’analyse du coupon seront ajoutées à l’étape suivante.</p></div>`;
+    };
+  }
+  if(r==="historique"&&$("#clr"))$("#clr").onclick=()=>{Store.clear();render()};
+}
+
+/* ============ 6. INIT ============ */
+const link=(r,cls)=>`<a href="#${r.id}" data-nav="${r.id}"><i>${r.ico}</i>${cls==="bar"?(r.short||r.label):r.label}</a>`;
+const side=ROUTES.map(r=>link(r,"side").replace("<i>","<span>").replace("</i>","</span>")).join("");
+$("#side").innerHTML=side;
+$("#dnav").innerHTML=ROUTES.map(r=>link(r,"side").replace("<i>","<span>").replace("</i>","</span>")).join("");
+$("#bar").innerHTML=BAR.map(id=>link(ROUTES.find(r=>r.id===id),"bar")).join("")+`<a href="#" id="more"><i>☰</i>Menu</a>`;
+$("#more").onclick=e=>{e.preventDefault();$("#drawer").classList.add("open")};
+$("#burger").onclick=()=>$("#drawer").classList.add("open");
+$("#drawer").onclick=e=>{if(e.target.id==="drawer")$("#drawer").classList.remove("open")};
+addEventListener("hashchange",()=>render());render();
+</script>
+</body>
+</html>
